@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>咖啡介紹 - 互動導覽版</title>
+    <style>
+        /* 1. 基礎重設 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        /* 2. 螢幕置中佈局 */
+        body {
+            background-color: #4B3621; /* 咖啡色背景 */
+            height: 100vh;            /* 視窗 100% 高度 */
+            display: flex;            /* Flexbox */
+            justify-content: center;  /* 水平居中 */
+            align-items: center;      /* 垂直居中 */
+            overflow: hidden;
+        }
+
+        /* 3. 特大號卡片主體 */
+        .card {
+            width: 1000px;            /* 放大寬度 */
+            height: 700px;            /* 放大高度 */
+            display: flex;
+            background-color: white;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* 4. 左側圖片區 */
+        .left {
+            width: 35%;
+            height: 100%;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/1280px-Roasted_coffee_beans.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 5. 右側內容區 */
+        .right {
+            width: 65%;
+            height: 100%;
+            background-color: #E3F2FD; /* 淺藍色背景 */
+            padding: 50px;             /* 寬鬆內距 */
+            overflow-y: auto;
+            line-height: 2;            /* 寬鬆行距 */
+            color: #333;
+        }
+
+        /* 標題樣式 */
+        h1 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .s_text {
+            font-size: 18px;
+            color: #5d6d7e;
+            font-weight: normal;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            margin: 25px 0;
+        }
+
+        /* 6. 互動清單與按鈕 */
+        ul {
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        /* 定義左右抖動動畫 */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* 按鈕連結樣式 */
+        .btn-link {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* h3 膠囊按鈕 */
+        .right li h3 {
+            background-color: #6F4E37; /* 咖啡色按鈕 */
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;      /* 膠囊形狀 */
+            font-size: 18px;
+            display: inline-block;
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* 滑鼠移入 li 的互動：按鈕抖動 */
+        li:hover h3 {
+            animation: shake 0.4s ease-in-out;
+            background-color: #4B3621;
+        }
+
+        /* 7. 隱藏訊息內容，移入才顯示 */
+        .content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            font-size: 17px;
+            color: #444;
+            padding: 0 5px;
+        }
+
+        li:hover .content {
+            max-height: 200px; /* 展開高度 */
+            opacity: 1;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="left"></div>
+
+        <div class="right">
+            <h1>咖啡<span class="s_text">讓你一天精神飽滿</span></h1>
+            
+            <p>咖啡（英語：coffee）是廣泛的飲料之一，也是重要經濟作物，其為全球期貨貿易額度第二高（最高為石油）。</p>
+            
+            <hr>
+            
+            <h2>起源</h2>
+            <p>咖啡的來源已無從稽考，有諸多傳說。相傳，今天的奧羅莫人的祖先被認為是首個認識到咖啡樹令人振奮效果的人。</p>
+            
+            <hr>
+
+            <h3>主要成分 (移入看詳情，點擊看維基)</h3>
+            <br><br>
+            
+            <ul>
+                <li>
+                    <a href="https://zh.wikipedia.org/wiki/%E8%94%9F%E7%B3%96" target="_blank" class="btn-link">
+                        <h3>蔗糖</h3>
+                    </a>
+                    <div class="content">
+                        烘培過程中部分會熱裂解為甲酸、醋酸、乳酸、甘醇酸，故含糖量越高的生豆，風味層次越明顯。
+                    </div>
+                </li>
+                <li>
+                    <a href="https://zh.wikipedia.org/wiki/%E5%92%96%E5%95%A1%E5%9B%A0" target="_blank" class="btn-link">
+                        <h3>咖啡因</h3>
+                    </a>
+                    <div class="content">
+                        略帶苦味，熔點高達 237°C，因此烘培好的咖啡熟豆，其咖啡因幾乎完整保留下來，並在萃取時融入杯中。
+                    </div>
+                </li>
+                <li>
+                    <a href="https://zh.wikipedia.org/wiki/%E7%B6%A0%E5%8E%9F%E9%85%B8" target="_blank" class="btn-link">
+                        <h3>綠原酸</h3>
+                    </a>
+                    <div class="content">
+                        淺焙至中焙（一爆到二爆中），約有 50% 的綠原酸會降解為奎寧酸（酸澀），而咖啡是人類攝取綠原酸的主要來源。
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
